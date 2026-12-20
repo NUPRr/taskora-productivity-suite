@@ -1,3 +1,5 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 * {
 box-sizing: border-box;
 }
@@ -14,4 +16,16 @@ min-width: 320px;
 
 #root {
 min-height: 100vh;
+}
+@theme {
+  --color-taskora: #6956db;
+  --color-taskora-dark: #5542c5;
+  --color-taskora-light: #f0edff;
+}
+@utility taskora-card {
+  background: white;
+  border: 1px solid #e9eaf0;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 8px 28px #27334a08;
 }
