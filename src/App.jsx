@@ -1,4 +1,3 @@
-
 import { useEffect, useMemo, useState } from "react";
 
 const initialTasks = [
@@ -8,9 +7,9 @@ const initialTasks = [
   { id: 4, title: "Build a mini project", category: "Personal", description: "Apply what you learned in a small project.", completed: false }
 ];
 
-const inputClass = "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-violet-500 focus:ring-4 focus:ring-violet-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:ring-violet-900/30";
+const inputClass = "w-full rounded-xl border border-pink-100 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-taskora focus:ring-4 focus:ring-pink-100 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:ring-pink-900/30";
 
-const buttonClass = "rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-700 active:scale-95";
+const buttonClass = "rounded-xl bg-taskora px-5 py-3 text-sm font-semibold text-white transition hover:bg-taskora-dark active:scale-95";
 
 function App() {
   const [tasks, setTasks] = useState(() => {
@@ -137,24 +136,24 @@ function App() {
   const categoryColors = {
     React: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300",
     JavaScript: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
-    Personal: "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300",
+    Personal: "bg-taskora-light text-taskora-dark dark:bg-pink-900/30 dark:text-pink-300",
     College: "bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300",
     Internship: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"
   };
 
-  const cardClass = "rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900";
+  const cardClass = "rounded-2xl border border-pink-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900";
   const headingClass = "text-lg font-bold text-slate-900 dark:text-white";
   const subClass = "mt-1 text-sm text-slate-500 dark:text-slate-400";
 
   return (
     <div className={dark ? "dark" : ""}>
-      <div className="flex min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-white">
+      <div className="flex min-h-screen bg-pink-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-white">
 
         {/* SIDEBAR */}
-        <aside className="fixed inset-y-0 left-0 z-20 flex w-64 flex-col border-r border-slate-200 bg-white px-5 py-7 dark:border-slate-800 dark:bg-slate-900 lg:static">
+        <aside className="fixed inset-y-0 left-0 z-20 flex w-64 flex-col border-r border-pink-100 bg-white px-5 py-7 dark:border-slate-800 dark:bg-slate-900 lg:static">
 
           <div className="flex items-center gap-3 px-2">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-600 text-xl font-bold text-white shadow-lg shadow-violet-200 dark:shadow-none">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-taskora text-xl font-bold text-white shadow-lg shadow-pink-200 dark:shadow-none">
               T
             </div>
             <span className="text-2xl font-extrabold tracking-tight">Taskora</span>
@@ -171,8 +170,8 @@ function App() {
                 onClick={() => setPage(item.name)}
                 className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
                   page === item.name
-                    ? "bg-violet-600 text-white shadow-lg shadow-violet-200 dark:shadow-none"
-                    : "text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
+                    ? "bg-taskora text-white shadow-lg shadow-pink-200 dark:shadow-none"
+                    : "text-slate-500 hover:bg-pink-50 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                 }`}
               >
                 <span className="text-lg">{item.icon}</span>
@@ -184,14 +183,14 @@ function App() {
           <div className="mt-auto space-y-5">
             <button
               onClick={() => setDark(!dark)}
-              className="flex w-full items-center gap-3 rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+              className="flex w-full items-center gap-3 rounded-xl border border-pink-100 px-4 py-3 text-sm font-medium text-slate-600 transition hover:bg-pink-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               <span>{dark ? "☀" : "☾"}</span>
               {dark ? "Light appearance" : "Dark appearance"}
             </button>
 
-            <div className="flex items-center gap-3 border-t border-slate-200 pt-5 dark:border-slate-800">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-violet-100 font-bold text-violet-700 dark:bg-violet-900/50 dark:text-violet-300">
+            <div className="flex items-center gap-3 border-t border-pink-100 pt-5 dark:border-slate-800">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-taskora-light font-bold text-taskora-dark dark:bg-pink-900/40 dark:text-pink-300">
                 {profile.name.charAt(0).toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
@@ -200,7 +199,7 @@ function App() {
               </div>
               <button
                 onClick={() => setPage("My Profile")}
-                className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
+                className="rounded-lg p-2 text-slate-400 hover:bg-pink-50 dark:hover:bg-slate-800"
               >
                 ✎
               </button>
@@ -211,7 +210,7 @@ function App() {
         {/* MAIN AREA */}
         <main className="min-w-0 flex-1 min-h-screen">
 
-          <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-slate-200 bg-white/90 px-8 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+          <header className="sticky top-0 z-10 flex h-16 items-center justify-between border-b border-pink-100 bg-white/90 px-8 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
             <p className="text-sm text-slate-500">
               Workspace <span className="text-slate-300">/</span>{" "}
               <span className="font-semibold text-slate-900 dark:text-white">{page}</span>
@@ -220,7 +219,7 @@ function App() {
             <div className="flex items-center gap-3 text-xs font-medium text-slate-500">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               All changes saved
-              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-100 font-bold text-violet-700 dark:bg-violet-900/50 dark:text-violet-300">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-taskora-light font-bold text-taskora-dark dark:bg-pink-900/40 dark:text-pink-300">
                 {profile.name.charAt(0).toUpperCase()}
               </div>
             </div>
@@ -233,7 +232,7 @@ function App() {
               <>
                 <div className="mb-9 flex flex-wrap items-center justify-between gap-5">
                   <div>
-                    <p className="mb-2 text-xs font-bold tracking-widest text-violet-600">OVERVIEW</p>
+                    <p className="mb-2 text-xs font-bold tracking-widest text-taskora">OVERVIEW</p>
                     <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">
                       Good to see you, {profile.name}!
                     </h1>
@@ -245,10 +244,10 @@ function App() {
                 </div>
 
                 <div className="mb-7 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-                  <StatCard icon="▤" label="Total tasks" value={tasks.length} note="All your tasks" color="bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300" />
+                  <StatCard icon="▤" label="Total tasks" value={tasks.length} note="All your tasks" color="bg-taskora-light text-taskora-dark dark:bg-pink-900/30 dark:text-pink-300" />
                   <StatCard icon="✓" label="Completed" value={completed} note="Successfully finished" color="bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300" />
                   <StatCard icon="◷" label="Pending" value={pending} note="Waiting for you" color="bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300" />
-                  <StatCard icon="↗" label="Progress" value={`${progress}%`} note="Completion rate" color="bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300" />
+                  <StatCard icon="↗" label="Progress" value={`${progress}%`} note="Completion rate" color="bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300" />
                 </div>
 
                 <div className="mb-7 grid gap-6 lg:grid-cols-2">
@@ -258,12 +257,12 @@ function App() {
                         <h2 className={headingClass}>Your progress</h2>
                         <p className={subClass}>Keep moving forward.</p>
                       </div>
-                      <span className="text-3xl font-extrabold text-violet-600">{progress}%</span>
+                      <span className="text-3xl font-extrabold text-taskora">{progress}%</span>
                     </div>
 
-                    <div className="h-3 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                    <div className="h-3 overflow-hidden rounded-full bg-pink-100 dark:bg-slate-800">
                       <div
-                        className="h-full rounded-full bg-violet-600 transition-all duration-500"
+                        className="h-full rounded-full bg-taskora transition-all duration-500"
                         style={{ width: `${progress}%` }}
                       />
                     </div>
@@ -273,7 +272,7 @@ function App() {
                       <span>{pending} remaining</span>
                     </div>
 
-                    <div className="mt-8 rounded-xl bg-violet-50 p-4 text-sm text-violet-800 dark:bg-violet-950/40 dark:text-violet-300">
+                    <div className="mt-8 rounded-xl bg-pink-50 p-4 text-sm text-rose-800 dark:bg-pink-950/40 dark:text-pink-300">
                       ✧ Small steps every day lead to big results.
                     </div>
                   </section>
@@ -284,9 +283,9 @@ function App() {
 
                     <div className="mt-6 space-y-4">
                       {Object.entries(categoryCounts).map(([category, count]) => (
-                        <div key={category} className="flex items-center justify-between border-b border-slate-100 pb-3 text-sm dark:border-slate-800">
+                        <div key={category} className="flex items-center justify-between border-b border-pink-100 pb-3 text-sm dark:border-slate-800">
                           <div className="flex items-center gap-3">
-                            <span className="h-2.5 w-2.5 rounded-full bg-violet-500" />
+                            <span className="h-2.5 w-2.5 rounded-full bg-taskora" />
                             {category}
                           </div>
                           <strong>{count}</strong>
@@ -295,7 +294,7 @@ function App() {
                       {tasks.length === 0 && <p className="text-sm text-slate-500">No tasks added yet.</p>}
                     </div>
 
-                    <button onClick={() => setPage("My Tasks")} className="mt-6 text-sm font-bold text-violet-600 hover:text-violet-800">
+                    <button onClick={() => setPage("My Tasks")} className="mt-6 text-sm font-bold text-taskora hover:text-taskora-dark">
                       View all tasks →
                     </button>
                   </section>
@@ -307,7 +306,7 @@ function App() {
                       <h2 className={headingClass}>Recent tasks</h2>
                       <p className={subClass}>Your latest activities.</p>
                     </div>
-                    <button onClick={() => setPage("My Tasks")} className="text-sm font-bold text-violet-600">
+                    <button onClick={() => setPage("My Tasks")} className="text-sm font-bold text-taskora">
                       View all →
                     </button>
                   </div>
@@ -331,7 +330,7 @@ function App() {
               <>
                 <div className="mb-9 flex flex-wrap items-center justify-between gap-5">
                   <div>
-                    <p className="mb-2 text-xs font-bold tracking-widest text-violet-600">YOUR WORKSPACE</p>
+                    <p className="mb-2 text-xs font-bold tracking-widest text-taskora">YOUR WORKSPACE</p>
                     <h1 className="text-3xl font-extrabold">My Tasks</h1>
                     <p className={subClass}>Stay focused. One task at a time.</p>
                   </div>
@@ -344,19 +343,19 @@ function App() {
                       <h2 className={headingClass}>Task checklist</h2>
                       <p className={subClass}>Tick a checkbox to update your progress.</p>
                     </div>
-                    <span className="rounded-full bg-violet-100 px-4 py-2 text-xs font-bold text-violet-700 dark:bg-violet-900/40 dark:text-violet-300">
+                    <span className="rounded-full bg-taskora-light px-4 py-2 text-xs font-bold text-taskora-dark dark:bg-pink-900/30 dark:text-pink-300">
                       {pending} left
                     </span>
                   </div>
 
-                  <div className="my-6 flex gap-2 border-b border-slate-200 dark:border-slate-800">
+                  <div className="my-6 flex gap-2 border-b border-pink-100 dark:border-slate-800">
                     {["All", "Pending", "Completed"].map(item => (
                       <button
                         key={item}
                         onClick={() => setFilter(item)}
                         className={`border-b-2 px-4 py-3 text-sm font-semibold transition ${
                           filter === item
-                            ? "border-violet-600 text-violet-600"
+                            ? "border-taskora text-taskora"
                             : "border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white"
                         }`}
                       >
@@ -378,7 +377,7 @@ function App() {
 
                   {filteredTasks.length === 0 && (
                     <div className="py-16 text-center">
-                      <div className="mb-3 text-4xl text-violet-500">✓</div>
+                      <div className="mb-3 text-4xl text-taskora">✓</div>
                       <h3 className="font-bold">No tasks here!</h3>
                       <p className={subClass}>Add a task or change your filter.</p>
                     </div>
@@ -391,15 +390,15 @@ function App() {
             {page === "My Profile" && (
               <>
                 <div className="mb-9">
-                  <p className="mb-2 text-xs font-bold tracking-widest text-violet-600">ACCOUNT SETTINGS</p>
+                  <p className="mb-2 text-xs font-bold tracking-widest text-taskora">ACCOUNT SETTINGS</p>
                   <h1 className="text-3xl font-extrabold">My Profile</h1>
                   <p className={subClass}>Manage your personal information.</p>
                 </div>
 
                 <section className={`${cardClass} max-w-2xl overflow-hidden p-0`}>
-                  <div className="h-28 bg-gradient-to-r from-violet-600 via-indigo-500 to-sky-500" />
+                  <div className="h-28 bg-gradient-to-r from-pink-300 via-rose-400 to-pink-500" />
                   <div className="px-8 pb-8">
-                    <div className="-mt-10 mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border-4 border-white bg-violet-100 text-3xl font-bold text-violet-700 dark:border-slate-900 dark:bg-violet-900 dark:text-violet-300">
+                    <div className="-mt-10 mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border-4 border-white bg-taskora-light text-3xl font-bold text-taskora-dark dark:border-slate-900 dark:bg-pink-900 dark:text-pink-300">
                       {profile.name.charAt(0).toUpperCase()}
                     </div>
 
@@ -432,7 +431,7 @@ function App() {
                         <button
                           type="button"
                           onClick={() => setProfileForm(profile)}
-                          className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                          className="rounded-xl border border-pink-100 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-pink-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                         >
                           Discard changes
                         </button>
@@ -445,7 +444,7 @@ function App() {
             )}
           </div>
 
-          <footer className="border-t border-slate-200 px-8 py-5 text-center text-xs text-slate-400 dark:border-slate-800">
+          <footer className="border-t border-pink-100 px-8 py-5 text-center text-xs text-slate-400 dark:border-slate-800">
             Taskora · Personal Productivity Workspace · Built by Nupoor Naik
           </footer>
         </main>
@@ -469,7 +468,7 @@ function App() {
                 ×
               </button>
 
-              <p className="mb-2 text-xs font-bold tracking-widest text-violet-600">TASK MANAGEMENT</p>
+              <p className="mb-2 text-xs font-bold tracking-widest text-taskora">TASK MANAGEMENT</p>
               <h2 className="mb-7 text-2xl font-extrabold">
                 {editingId !== null ? "Edit your task" : "Create a task"}
               </h2>
@@ -518,7 +517,7 @@ function App() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
+                  className="rounded-xl border border-pink-100 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-pink-50 dark:border-slate-700 dark:text-slate-300"
                 >
                   Cancel
                 </button>
@@ -536,7 +535,7 @@ function App() {
 
 function StatCard({ icon, label, value, note, color }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
+    <div className="rounded-2xl border border-pink-100 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
       <div className="mb-5 flex items-center justify-between">
         <div className={`flex h-11 w-11 items-center justify-center rounded-xl text-xl font-bold ${color}`}>
           {icon}
@@ -552,12 +551,12 @@ function StatCard({ icon, label, value, note, color }) {
 
 function TaskRow({ task, onToggle, onEdit, onDelete, categoryColors }) {
   return (
-    <div className="flex flex-wrap items-center gap-4 border-b border-slate-100 py-5 last:border-0 dark:border-slate-800">
+    <div className="flex flex-wrap items-center gap-4 border-b border-pink-100 py-5 last:border-0 dark:border-slate-800">
       <input
         type="checkbox"
         checked={task.completed}
         onChange={() => onToggle(task.id)}
-        className="h-5 w-5 cursor-pointer accent-violet-600"
+        className="h-5 w-5 cursor-pointer accent-taskora"
       />
 
       <div className="min-w-0 flex-1">
@@ -586,7 +585,7 @@ function TaskRow({ task, onToggle, onEdit, onDelete, categoryColors }) {
         <button
           title="Edit task"
           onClick={() => onEdit(task)}
-          className="rounded-lg px-3 py-2 text-sm text-slate-400 transition hover:bg-violet-50 hover:text-violet-600 dark:hover:bg-violet-900/30"
+          className="rounded-lg px-3 py-2 text-sm text-slate-400 transition hover:bg-pink-50 hover:text-taskora-dark dark:hover:bg-pink-900/30"
         >
           ✎
         </button>

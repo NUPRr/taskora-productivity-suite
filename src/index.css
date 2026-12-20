@@ -1,31 +1,37 @@
 @import "tailwindcss";
+
 @custom-variant dark (&:where(.dark, .dark *));
+
 * {
-box-sizing: border-box;
+  box-sizing: border-box;
 }
 
-html, body, #root {
-margin: 0;
-min-height: 100%;
-width: 100%;
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  width: 100%;
 }
 
 body {
-min-width: 320px;
+  min-width: 320px;
 }
 
 #root {
-min-height: 100vh;
+  min-height: 100vh;
 }
+
 @theme {
-  --color-taskora: #6956db;
-  --color-taskora-dark: #5542c5;
-  --color-taskora-light: #f0edff;
+  --color-taskora: #d982a5;
+  --color-taskora-dark: #bd6389;
+  --color-taskora-light: #fceaf1;
 }
+
 @utility taskora-card {
   background: white;
-  border: 1px solid #e9eaf0;
+  border: 1px solid #f3dce6;
   border-radius: 20px;
   padding: 24px;
-  box-shadow: 0 8px 28px #27334a08;
+  box-shadow: 0 8px 28px #a64d7010;
 }
